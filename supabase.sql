@@ -44,10 +44,13 @@ using (user_id = auth.uid());
 drop policy if exists "Anyone can read approved reviews" on public.reviews;
 create policy "Anyone can read approved reviews"
 on public.reviews for select to anon, authenticated
-using (
-  status = 'approved'
-  or exists (select 1 from public.admins where admins.user_id = auth.uid())
-);
+using (status = 'approved');
+
+-- Signed-in admins may also read reviews awaiting moderation or rejected reviews.
+drop policy if exists "Admins can read all reviews" on public.reviews;
+create policy "Admins can read all reviews"
+on public.reviews for select to authenticated
+using (exists (select 1 from public.admins where admins.user_id = auth.uid()));
 
 -- Public submissions are always pending and are validated by the table constraints.
 drop policy if exists "Anyone can submit pending reviews" on public.reviews;
@@ -70,10 +73,13 @@ using (exists (select 1 from public.admins where admins.user_id = auth.uid()));
 drop policy if exists "Anyone can read available vehicles" on public.vehicles;
 create policy "Anyone can read available vehicles"
 on public.vehicles for select to anon, authenticated
-using (
-  is_available = true
-  or exists (select 1 from public.admins where admins.user_id = auth.uid())
-);
+using (is_available = true);
+
+-- Signed-in admins may also read unavailable vehicles in the dashboard.
+drop policy if exists "Admins can read all vehicles" on public.vehicles;
+create policy "Admins can read all vehicles"
+on public.vehicles for select to authenticated
+using (exists (select 1 from public.admins where admins.user_id = auth.uid()));
 
 drop policy if exists "Admins can insert vehicles" on public.vehicles;
 create policy "Admins can insert vehicles"

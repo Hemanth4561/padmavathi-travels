@@ -77,13 +77,15 @@ Vehicle photos are stored in the `vehicle-photos` bucket. The owner/admin must r
 ### Moderate reviews
 
 1. Submit a test review from the public Reviews section.
-2. Sign in at `admin.html` and approve or reject it.
-3. Approved reviews appear publicly. Pending and rejected reviews do not.
+2. Sign in at `admin.html` and approve it. New reviews start as pending and are not shown publicly until approved.
+3. Approved reviews appear publicly without visitors signing in. Pending and rejected reviews remain hidden.
 4. Delete test reviews before launch if you do not want them retained.
+
+If reviews or available cars fail to load for signed-out visitors, rerun `supabase-update.sql` in the Supabase SQL Editor to apply the public-read policy fixes.
 
 ## Publish with GitHub Pages
 
-The ZIP is not published directly. Extract it and push the website files to the root of a GitHub repository. The repository root should contain `index.html`, `admin.html`, `app.js`, `admin.js`, `styles.css`, `styles-additions.css`, `config.js`, `supabase.sql`, `supabase-update.sql`, and this README.
+The ZIP is not published directly. Extract it and push the website files to the root of a GitHub repository. The repository root should contain `index.html`, `admin.html`, `app.js`, `admin.js`, `styles.css`, `styles-additions.css`, `config.js`, `supabase.sql`, `supabase-update.sql`, `sitemap.xml`, `robots.txt`, and this README.
 
 In GitHub, open the repository's **Settings → Pages**:
 
@@ -93,6 +95,12 @@ In GitHub, open the repository's **Settings → Pages**:
 4. Add that URL to Supabase's allowed Redirect URLs, then test the public site and admin sign-in at the deployed address.
 
 The admin page is publicly reachable, but only Supabase users listed in `public.admins` can manage data. Never commit passwords, service-role keys, or private customer information.
+
+## Search engine setup
+
+The public home page includes canonical, search and social-sharing metadata plus LocalBusiness structured data for Tirupati, Andhra Pradesh. `sitemap.xml` and `robots.txt` are served from the repository root; the admin page is marked `noindex`.
+
+The configured free canonical URL is `https://hemanth4561.github.io/padmavathi-travels/`. If you later connect a custom domain, update the canonical URL, structured data and `sitemap.xml` to match it. GitHub Pages hosting and Google Search Console are free; a custom domain name normally has a recurring registrar fee. Submit the sitemap URL (`https://hemanth4561.github.io/padmavathi-travels/sitemap.xml`) in Google Search Console after the site is published. Search indexing and ranking are not immediate or guaranteed.
 
 ## Before launch
 

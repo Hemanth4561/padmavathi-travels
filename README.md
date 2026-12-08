@@ -1,117 +1,112 @@
-# Padmavathi Travels — free starter website
+# Padmavathi Travels Website
 
-A responsive static website with:
-- Home, About, Services, Vehicles and Contact sections
-- Call and WhatsApp links
-- Supabase-backed customer reviews
-- Reviews remain pending until an admin approves them
-- Admin login and review moderation
-- Supabase-backed cars catalogue
-- Add, edit, availability and delete controls for cars
+A responsive, static travel-agency website. GitHub Pages hosts the pages; Supabase provides the car catalogue, customer reviews, and admin sign-in.
 
-## 0. What you need
+## Features
 
-- A computer with a code editor (VS Code is recommended)
-- A free GitHub account
-- A free Supabase account
-- Your agency's correct phone/WhatsApp number, address and real vehicle/service details
+- Home, About, Services, Vehicles, Reviews, and Contact sections
+- Click-to-call and WhatsApp links configured for the agency
+- Public car catalogue showing available cars, optional photo URLs, seating, luggage, and descriptions
+- Admin dashboard to add, edit, show/hide, and delete cars
+- Customer reviews are submitted as pending and appear publicly only after admin approval
+- Admin dashboard to approve, reject, and delete reviews
 
-## 1. Run the website locally
+This is an enquiry website, not a booking system. It does not reserve cars, calculate fares, process payments, or send booking notifications. A car marked available is listed on the site; it does not represent live calendar availability.
 
-1. Extract this folder.
-2. Open the folder in VS Code.
-3. Edit `config.js` with the agency's details.
-4. For local testing, use VS Code's Live Server extension, or run:
-   `python -m http.server 5500`
-5. Open `http://localhost:5500`.
+## Requirements
 
-The pages and styling load locally. Call and WhatsApp links need real contact details. Reviews need Supabase setup below.
+- A GitHub account
+- A Supabase project
+- A browser and code editor
+- A local static web server for testing (VS Code Live Server is one option)
 
-## 2. Create the free Supabase project
+## Configure the website
 
-1. Sign up at https://supabase.com and create a project.
-2. Choose a strong database password and save it securely.
-3. Wait for the project to finish provisioning.
-4. Open **Project Settings → API** (or API Keys).
-5. Copy the Project URL and the publishable key / anon public key.
-6. Put them into `config.js`:
-   - `supabaseUrl`
-   - `supabaseAnonKey`
-7. Never put a `service_role` or secret key in browser JavaScript. Never publish it to GitHub.
+Edit `config.js` before publishing:
 
-## 3. Create the reviews database and security rules
+- `phoneDisplay`: phone number shown to visitors
+- `phoneLink`: international phone number used by click-to-call, such as `+91` followed by the 10-digit number
+- `whatsappNumber`: country code and number using digits only, such as `919876543210`
+- `location` and `mapsUrl`: the agency's real location and map link
+- `supabaseUrl` and `supabaseAnonKey`: the Supabase project URL and publishable/anon key
 
-1. In Supabase, open **SQL Editor → New query**.
-2. Open `supabase.sql` from this project.
-3. Copy all SQL into the editor and run it.
-4. The SQL creates the `reviews` and `admins` tables and enables row-level security.
-5. Do not disable RLS. Do not make the `admins` table publicly readable.
+The publishable/anon key is intended for browser code. Never put a Supabase `service_role` key, database password, or other secret in `config.js` or GitHub. Row Level Security (RLS) must remain enabled as configured by `supabase.sql`.
 
-## 4. Create the first admin login
+## Set up Supabase
 
-1. In Supabase, open **Authentication → Users**.
-2. Choose **Add user** / **Create new user**.
-3. Enter the agency owner's email and a strong password. Confirm the user if the dashboard offers that option.
-4. Copy the new user's UUID.
-5. Open **SQL Editor** and run this command, replacing the sample UUID with the exact UUID from the Auth Users page:
+1. Create a Supabase project and wait for it to finish provisioning.
+2. In the Supabase project settings, copy the Project URL and publishable key (or legacy anon public key) into `config.js`.
+3. Open **SQL Editor** in Supabase.
+4. Run the entire contents of `supabase.sql`. It creates the `reviews`, `admins`, and `vehicles` tables, enables RLS, and adds access policies.
+5. In **Authentication → Users**, create the admin user. Confirm its email, or use the dashboard's option to create it as confirmed.
+6. Add the user to the website admin list by running this SQL, replacing the email:
 
-   `insert into public.admins (user_id) values ('PASTE-USER-UUID-HERE');`
+   ```sql
+   insert into public.admins (user_id)
+   select id
+   from auth.users
+   where lower(email) = lower('admin@example.com')
+   on conflict (user_id) do nothing;
+   ```
 
-6. Open `admin.html` on your website.
-7. Sign in with that email and password.
+   Run this in the same Supabase project configured in `config.js`. If no row is inserted, check that the email matches a user in **Authentication → Users**.
 
-Only users whose UUID is in `public.admins` can manage reviews. Do not share the admin password.
+Only users listed in `public.admins` can manage cars and reviews. Keep admin credentials private.
 
-## 5. Update agency details
+### Configure email confirmation redirects
 
-Edit `config.js`:
+In Supabase, open **Authentication → URL Configuration**. Set the Site URL to the deployed GitHub Pages URL and add the local and deployed URLs to the Redirect URLs list. For example:
 
-- `phoneDisplay`: how the phone number appears to people (e.g. `+91 98765 43210`)
-- `phoneLink`: use `+91` followed by the real 10-digit mobile number
-- `whatsappNumber`: use country code + number, digits only (India example format: `919876543210`)
-- `location`: real business address or service area
-- `mapsUrl`: paste the correct Google Maps share link
-- Supabase URL and public/anon key as described above
+- `http://localhost:5500/**` for local testing with Python's HTTP server
+- `http://127.0.0.1:5500/**` if using that local address
+- `https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/**` for GitHub Pages
 
-Also edit `index.html`:
-- Update services so they match what the agency actually offers.
-- Update vehicle categories to match real available vehicles.
-- Replace the page title and description if you change the agency name.
-- Add real vehicle photographs later if desired. Do not present sample categories as guaranteed availability.
+Use the actual local port and GitHub Pages path. A confirmation email link can expire; request a fresh one if needed.
 
-## 6. Test before publishing
+## Run locally
 
-Use two browser sessions:
-1. Open the public site and submit a test review.
-2. Confirm it says the review is awaiting approval.
-3. Open `admin.html`, sign in, and approve the test review.
-4. Refresh the public site and confirm the review appears.
-5. Test reject and delete too.
-6. Test call links on a phone and WhatsApp links with the correct agency number.
-7. Delete test reviews before launch.
+Open the `padmavathi-travels` project folder in VS Code. Start a static server from that folder, which contains `index.html`:
 
-Check the website on a phone and desktop. Keep admin login details private.
+- Use the VS Code **Live Server** extension and open `index.html`, or
+- If Python is installed, run `py -m http.server 5500` in PowerShell. If `py` is unavailable, install Python or use Live Server.
 
-## 7. Publish free using GitHub Pages
+Then visit `http://localhost:5500/`. Open `admin.html` at `http://localhost:5500/admin.html` to test the dashboard. Without a local server, Supabase sign-in and database requests may not work correctly.
 
-1. Create a GitHub account at https://github.com.
-2. Create a new **public** repository, for example `padmavathi-travels`.
-3. Upload the website files (`index.html`, `styles.css`, `config.js`, `app.js`, `admin.html`, `admin.js`) to the repository root.
-4. In the repository, open **Settings → Pages**.
-5. Under Build and deployment, choose **Deploy from a branch**.
-6. Choose branch `main` and folder `/ (root)`, then Save.
-7. Wait for GitHub Pages to publish. The site address will look like:
-   `https://YOUR-GITHUB-USERNAME.github.io/padmavathi-travels/`
-8. Open the published URL on a phone and test all features again.
+## Use the website
 
-The Supabase project URL and publishable/anon key are intended for browser use when Row Level Security is correctly configured. The SQL policies in this project restrict review access. Never commit passwords, service-role keys, secret API keys or private customer data.
+### Manage cars
 
-## 8. Important free-tier and launch notes
+1. Sign in at `admin.html` with the confirmed Supabase admin account.
+2. Use **Manage cars** to add a car. Name is required; seats, luggage, description, and a photo URL are optional.
+3. Edit details, mark a car available/unavailable, or delete it from the Cars catalogue.
+4. Available cars appear in the public Vehicles section. Unavailable cars remain in the admin catalogue but are hidden publicly.
 
-- GitHub Pages hosts static files; Supabase provides the database and authentication.
-- Free tiers have limits and terms that can change. Check current limits before relying on the site for business-critical traffic.
-- A free GitHub Pages address is fine to start. A custom `.in` or `.com` domain normally costs money.
-- This starter accepts text reviews only. Photo uploads, spam prevention, rate limiting, booking management and email notifications are not included yet.
-- Public review forms can attract spam. For a production business site, add CAPTCHA or another anti-abuse control and monitor submissions.
-- Keep Supabase backups and admin credentials secure.
-- The site is a contact/enquiry website, not an automated booking confirmation system. The agency must confirm availability, fare and booking directly with the customer.
+Car photos must be reachable image URLs. The current site does not upload image files to Supabase Storage.
+
+### Moderate reviews
+
+1. Submit a test review from the public Reviews section.
+2. Sign in at `admin.html` and approve or reject it.
+3. Approved reviews appear publicly. Pending and rejected reviews do not.
+4. Delete test reviews before launch if you do not want them retained.
+
+## Publish with GitHub Pages
+
+The ZIP is not published directly. Extract it and push the website files to the root of a GitHub repository. The repository root should contain `index.html`, `admin.html`, `app.js`, `admin.js`, `styles.css`, `config.js`, `supabase.sql`, and this README.
+
+In GitHub, open the repository's **Settings → Pages**:
+
+1. Under **Build and deployment**, choose **Deploy from a branch**.
+2. Select branch `main` and folder `/(root)`, then save.
+3. Wait for the deployment. GitHub displays the published URL in the Pages settings.
+4. Add that URL to Supabase's allowed Redirect URLs, then test the public site and admin sign-in at the deployed address.
+
+The admin page is publicly reachable, but only Supabase users listed in `public.admins` can manage data. Never commit passwords, service-role keys, or private customer information.
+
+## Before launch
+
+- Replace sample agency details and confirm the phone and WhatsApp numbers are correct.
+- Confirm Supabase tables and RLS policies are set up in the same project as `config.js`.
+- Test admin sign-in, car management, review moderation, and contact links on desktop and mobile.
+- Public review submissions can attract spam; CAPTCHA or another anti-abuse measure is not included.
+- Supabase and GitHub free-tier limits and terms can change. Review current limits before relying on them for business-critical use.

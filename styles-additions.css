@@ -1,0 +1,13 @@
+/* ===== Append this whole block to the END of styles.css ===== */
+.signup-box{margin-top:22px;max-width:420px;font-size:13px}
+.signup-box summary{cursor:pointer;font-weight:700;color:var(--navy)}
+.field-label{font-size:12px;font-weight:700;color:var(--navy);margin:0 0 7px}
+.photo-picker{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.photo-preview{width:150px;height:100px;border:1px dashed #c9d1d8;border-radius:6px;background:#fff;display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--muted)}
+.photo-preview img{width:100%;height:100%;object-fit:cover}
+.photo-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.admin-thumb{display:block;width:96px;height:64px;object-fit:cover;border-radius:5px;margin:6px 0}
+.add-admin-form{display:flex;gap:10px;margin:14px 0}
+.add-admin-form input{flex:1}
+.status-owner{background:#e3ebf7;color:#1b3c58}
+@media(max-width:650px){.vehicle-form{grid-template-columns:1fr}.add-admin-form{flex-direction:column}}

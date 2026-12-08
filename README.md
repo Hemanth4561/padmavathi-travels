@@ -6,10 +6,11 @@ A responsive, static travel-agency website. GitHub Pages hosts the pages; Supaba
 
 - Home, About, Services, Vehicles, Reviews, and Contact sections
 - Click-to-call and WhatsApp links configured for the agency
-- Public car catalogue showing available cars, optional photo URLs, seating, luggage, and descriptions
-- Admin dashboard to add, edit, show/hide, and delete cars
+- Public car catalogue showing available cars, optional photos, seating, luggage, and descriptions
+- Admin dashboard to add, edit, show/hide, and delete cars, with camera capture or image upload for vehicle photos
 - Customer reviews are submitted as pending and appear publicly only after admin approval
 - Admin dashboard to approve, reject, and delete reviews
+- Owner-only dashboard to grant or remove admin access and delete user accounts
 
 This is an enquiry website, not a booking system. It does not reserve cars, calculate fares, process payments, or send booking notifications. A car marked available is listed on the site; it does not represent live calendar availability.
 
@@ -38,20 +39,10 @@ The publishable/anon key is intended for browser code. Never put a Supabase `ser
 2. In the Supabase project settings, copy the Project URL and publishable key (or legacy anon public key) into `config.js`.
 3. Open **SQL Editor** in Supabase.
 4. Run the entire contents of `supabase.sql`. It creates the `reviews`, `admins`, and `vehicles` tables, enables RLS, and adds access policies.
-5. In **Authentication → Users**, create the admin user. Confirm its email, or use the dashboard's option to create it as confirmed.
-6. Add the user to the website admin list by running this SQL, replacing the email:
+5. In **Authentication → Users**, create the business owner's account and confirm its email.
+6. Open `supabase-update.sql`. Replace `owner@example.com` with the owner's email in the owner setup statement, then run the entire file in the same Supabase project's SQL Editor. This adds owner/admin roles, owner-only account management functions, and the public `vehicle-photos` storage bucket with admin-only upload policies.
 
-   ```sql
-   insert into public.admins (user_id)
-   select id
-   from auth.users
-   where lower(email) = lower('admin@example.com')
-   on conflict (user_id) do nothing;
-   ```
-
-   Run this in the same Supabase project configured in `config.js`. If no row is inserted, check that the email matches a user in **Authentication → Users**.
-
-Only users listed in `public.admins` can manage cars and reviews. Keep admin credentials private.
+The owner account is the only one that must be assigned through SQL, as a one-time secure bootstrap. After that, staff can create accounts using **New staff member? Create an account** on `admin.html`. The owner can grant admin access by entering the staff account's email in **Team & access**. The owner can also remove admin access or delete accounts there. Only owners can manage users; admins can manage cars and reviews.
 
 ### Configure email confirmation redirects
 
@@ -77,11 +68,11 @@ Then visit `http://localhost:5500/`. Open `admin.html` at `http://localhost:5500
 ### Manage cars
 
 1. Sign in at `admin.html` with the confirmed Supabase admin account.
-2. Use **Manage cars** to add a car. Name is required; seats, luggage, description, and a photo URL are optional.
+2. Use **Manage cars** to add a car. Name is required; seats, luggage, description, and a photo are optional. Choose **Take photo** to use a device camera or **Upload picture** to select an image. Photos are resized and uploaded to Supabase Storage when you save the car.
 3. Edit details, mark a car available/unavailable, or delete it from the Cars catalogue.
 4. Available cars appear in the public Vehicles section. Unavailable cars remain in the admin catalogue but are hidden publicly.
 
-Car photos must be reachable image URLs. The current site does not upload image files to Supabase Storage.
+Vehicle photos are stored in the `vehicle-photos` bucket. The owner/admin must run `supabase-update.sql` after `supabase.sql` for photo uploads and owner management to work.
 
 ### Moderate reviews
 
@@ -92,7 +83,7 @@ Car photos must be reachable image URLs. The current site does not upload image 
 
 ## Publish with GitHub Pages
 
-The ZIP is not published directly. Extract it and push the website files to the root of a GitHub repository. The repository root should contain `index.html`, `admin.html`, `app.js`, `admin.js`, `styles.css`, `config.js`, `supabase.sql`, and this README.
+The ZIP is not published directly. Extract it and push the website files to the root of a GitHub repository. The repository root should contain `index.html`, `admin.html`, `app.js`, `admin.js`, `styles.css`, `styles-additions.css`, `config.js`, `supabase.sql`, `supabase-update.sql`, and this README.
 
 In GitHub, open the repository's **Settings → Pages**:
 

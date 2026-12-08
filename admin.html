@@ -4,6 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Admin | Padmavathi Travels</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-additions.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script><script src="admin.js" defer></script>
 </head>
@@ -11,22 +12,49 @@
   <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">PT</span><span><strong>PADMAVATHI</strong><small>TRAVELS</small></span></a><a href="index.html" class="text-link">← View website</a></header>
   <main class="admin-main">
     <section class="admin-panel">
-      <p class="eyebrow">WEBSITE MANAGEMENT</p><h1>Review dashboard</h1>
-      <p class="muted">Sign in with the admin account you created in Supabase. Only approved reviews appear publicly.</p>
+      <p class="eyebrow">WEBSITE MANAGEMENT</p><h1>Admin dashboard</h1>
+      <p class="muted">Sign in with your admin account. Only approved reviews and available cars appear publicly.</p>
       <form id="loginForm" class="admin-login">
         <label for="email">Admin email</label><input id="email" type="email" required autocomplete="username">
         <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
         <button class="button" type="submit">Sign in</button><p id="loginMessage" class="form-message" role="status"></p>
       </form>
+
+      <details id="signupBox" class="signup-box">
+        <summary>New staff member? Create an account</summary>
+        <form id="signupForm" class="admin-login">
+          <label for="signupEmail">Email</label><input id="signupEmail" type="email" required autocomplete="email">
+          <label for="signupPassword">Choose a password (at least 8 characters)</label><input id="signupPassword" type="password" minlength="8" required autocomplete="new-password">
+          <button class="button button-outline" type="submit">Create account</button><p id="signupMessage" class="form-message" role="status"></p>
+        </form>
+        <p class="muted">After you confirm your email, ask the owner to give you admin access.</p>
+      </details>
+
       <div id="dashboard" hidden>
         <div class="dashboard-top"><h2>Manage cars</h2><button id="logoutButton" class="button button-outline">Sign out</button></div>
         <form id="vehicleForm" class="vehicle-form">
           <input id="vehicleId" type="hidden">
+          <input id="vehicleImage" type="hidden">
           <div><label for="vehicleName">Car name</label><input id="vehicleName" required maxlength="80" placeholder="Example: Toyota Innova Crysta"></div>
           <div><label for="vehicleSeats">Seats</label><input id="vehicleSeats" type="number" min="1" max="20" placeholder="7"></div>
           <div><label for="vehicleLuggage">Luggage</label><input id="vehicleLuggage" maxlength="100" placeholder="Example: 3 large bags"></div>
           <div class="vehicle-form-full"><label for="vehicleDescription">Description</label><textarea id="vehicleDescription" rows="3" maxlength="500" placeholder="Comfortable AC car for family and outstation trips"></textarea></div>
-          <div class="vehicle-form-full"><label for="vehicleImage">Photo URL (optional)</label><input id="vehicleImage" type="url" maxlength="2000" placeholder="https://..."></div>
+
+          <div class="vehicle-form-full">
+            <p class="field-label">Car photo (optional)</p>
+            <div class="photo-picker">
+              <div id="photoPreview" class="photo-preview"><span>No photo</span></div>
+              <div class="photo-buttons">
+                <button type="button" id="photoCameraButton" class="button button-small">📷 Take photo</button>
+                <button type="button" id="photoFileButton" class="button button-small button-outline">🖼 Upload picture</button>
+                <button type="button" id="photoRemove" class="button button-small button-outline" hidden>Remove photo</button>
+              </div>
+              <input id="photoCamera" type="file" accept="image/*" capture="environment" hidden>
+              <input id="photoFile" type="file" accept="image/*" hidden>
+            </div>
+            <p class="muted">Photos are resized automatically before upload.</p>
+          </div>
+
           <label class="vehicle-checkbox"><input id="vehicleAvailable" type="checkbox" checked> Available for customers</label>
           <div class="vehicle-form-actions"><button class="button" type="submit" id="vehicleSubmit">Add car</button><button id="vehicleCancel" class="button button-outline" type="button" hidden>Cancel edit</button></div>
           <p id="vehicleMessage" class="form-message vehicle-form-full" role="status"></p>
@@ -36,6 +64,17 @@
         <h2 class="admin-section-title">Customer reviews</h2>
         <p id="dashboardMessage" class="form-message" role="status"></p>
         <div id="adminReviews"></div>
+
+        <div id="ownerSection" hidden>
+          <h2 class="admin-section-title">Team &amp; access (owner only)</h2>
+          <p class="muted">Staff create their own account with “Create an account” on the sign-in page. Then enter their email here to give them admin access.</p>
+          <form id="addAdminForm" class="add-admin-form">
+            <input id="newAdminEmail" type="email" required placeholder="staff@example.com" aria-label="Staff email">
+            <button class="button" type="submit">Add admin</button>
+          </form>
+          <p id="usersMessage" class="form-message" role="status"></p>
+          <div id="userList"></div>
+        </div>
       </div>
     </section>
   </main>

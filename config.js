@@ -9,7 +9,7 @@ window.SITE_CONFIG = {
   phoneLink: "+917032482199",
   whatsappNumber: "917032482199",
   location: "Add your business address, city, state",
-  mapsUrl: "https://maps.app.goo.gl/rPKJFEuszbUj99wbA",
+  mapsUrl: "https://maps.app.goo.gl/CutLL2ab2B4vaLz89?g_st=aw",
   supabaseUrl: "https://zbkcsukuhekciolojlkb.supabase.co",
   supabaseAnonKey: "sb_publishable_E4273FW_x-dXjf8jZadxSQ_vZdZa23O"
 };

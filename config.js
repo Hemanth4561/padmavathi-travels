@@ -5,9 +5,9 @@
 */
 window.SITE_CONFIG = {
   agencyName: "Padmavathi Travels",
-  phoneDisplay: "+91 8074616587",       // CHANGE THIS
-  phoneLink: "+918074616587",            // CHANGE THIS: +91 followed by 10 digits
-  whatsappNumber: "918074616587",        // CHANGE THIS: 91 followed by 10 digits, no +
+  phoneDisplay: "+91 7032482199",
+  phoneLink: "+917032482199",
+  whatsappNumber: "917032482199",
   location: "Add your business address, city, state",
   mapsUrl: "https://maps.app.goo.gl/rPKJFEuszbUj99wbA",
   supabaseUrl: "https://zbkcsukuhekciolojlkb.supabase.co",

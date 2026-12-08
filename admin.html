@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Padmavathi Travels</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script src="admin.js" defer></script>
+</head>
+<body class="admin-body">
+  <header class="site-header"><a class="brand" href="index.html"><span class="brand-mark">PT</span><span><strong>PADMAVATHI</strong><small>TRAVELS</small></span></a><a href="index.html" class="text-link">← View website</a></header>
+  <main class="admin-main">
+    <section class="admin-panel">
+      <p class="eyebrow">WEBSITE MANAGEMENT</p><h1>Review dashboard</h1>
+      <p class="muted">Sign in with the admin account you created in Supabase. Only approved reviews appear publicly.</p>
+      <form id="loginForm" class="admin-login">
+        <label for="email">Admin email</label><input id="email" type="email" required autocomplete="username">
+        <label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
+        <button class="button" type="submit">Sign in</button><p id="loginMessage" class="form-message" role="status"></p>
+      </form>
+      <div id="dashboard" hidden>
+        <div class="dashboard-top"><h2>Manage cars</h2><button id="logoutButton" class="button button-outline">Sign out</button></div>
+        <form id="vehicleForm" class="vehicle-form">
+          <input id="vehicleId" type="hidden">
+          <div><label for="vehicleName">Car name</label><input id="vehicleName" required maxlength="80" placeholder="Example: Toyota Innova Crysta"></div>
+          <div><label for="vehicleSeats">Seats</label><input id="vehicleSeats" type="number" min="1" max="20" placeholder="7"></div>
+          <div><label for="vehicleLuggage">Luggage</label><input id="vehicleLuggage" maxlength="100" placeholder="Example: 3 large bags"></div>
+          <div class="vehicle-form-full"><label for="vehicleDescription">Description</label><textarea id="vehicleDescription" rows="3" maxlength="500" placeholder="Comfortable AC car for family and outstation trips"></textarea></div>
+          <div class="vehicle-form-full"><label for="vehicleImage">Photo URL (optional)</label><input id="vehicleImage" type="url" maxlength="2000" placeholder="https://..."></div>
+          <label class="vehicle-checkbox"><input id="vehicleAvailable" type="checkbox" checked> Available for customers</label>
+          <div class="vehicle-form-actions"><button class="button" type="submit" id="vehicleSubmit">Add car</button><button id="vehicleCancel" class="button button-outline" type="button" hidden>Cancel edit</button></div>
+          <p id="vehicleMessage" class="form-message vehicle-form-full" role="status"></p>
+        </form>
+        <h2 class="admin-section-title">Cars catalogue</h2>
+        <div id="adminVehicles"></div>
+        <h2 class="admin-section-title">Customer reviews</h2>
+        <p id="dashboardMessage" class="form-message" role="status"></p>
+        <div id="adminReviews"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

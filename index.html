@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Padmavathi Travels - comfortable and reliable local, outstation and pilgrimage travel services.">
+  <title>Padmavathi Travels | Your Journey, Our Responsibility</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Padmavathi Travels home">
+      <span class="brand-mark">PT</span>
+      <span><strong>PADMAVATHI</strong><small>TRAVELS</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a>
+      <a href="#vehicles">Vehicles</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="button button-small header-call" data-call href="#">Call now</a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">SAFE RIDES · COMFORTABLE JOURNEYS</p>
+        <h1>Your journey,<br><span>our responsibility.</span></h1>
+        <p class="hero-copy">Travel with comfort and confidence. Contact Padmavathi Travels for local rides, outstation journeys and pilgrimage trips.</p>
+        <div class="hero-actions">
+          <a class="button" data-call href="#">Call to book</a>
+          <a class="button button-outline" data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+        <p class="small-note">Call us to discuss your route, date, vehicle and fare.</p>
+      </div>
+      <div class="hero-art" role="img" aria-label="Car travelling on a scenic road">
+        <div class="sun"></div><div class="road"></div>
+        <div class="hero-car"><span></span><i></i></div>
+        <div class="hero-art-label">LET'S MAKE<br>MEMORIES</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>Friendly service</strong><span>Helpful travel support</span></div>
+      <div><strong>Comfort first</strong><span>Journeys planned around you</span></div>
+      <div><strong>Easy booking</strong><span>Call or WhatsApp directly</span></div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <p class="eyebrow">GET TO KNOW US</p><h2>Travel made simple.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-art"><div class="about-circle">PT</div><span>PADMAVATHI TRAVELS</span></div>
+        <div>
+          <h3>Welcome to Padmavathi Travels</h3>
+          <p>We help individuals, families and groups plan comfortable journeys. Whether you need a local trip, an outstation ride or transport for a pilgrimage, get in touch with us to discuss your travel requirements.</p>
+          <p>Our team can help you choose a suitable vehicle and understand the trip details before confirming your booking.</p>
+          <a class="text-link" href="#contact">Talk to our team →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="services">
+      <div class="section-heading centered">
+        <p class="eyebrow">HOW WE CAN HELP</p><h2>Our travel services</h2>
+        <p>Tell us where you want to go. We'll discuss the travel arrangements with you.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><div class="service-icon">↗</div><h3>Outstation trips</h3><p>Plan comfortable journeys between cities and destinations.</p></article>
+        <article class="service-card"><div class="service-icon">⌂</div><h3>Local travel</h3><p>Arrange transport for local visits, errands and day trips.</p></article>
+        <article class="service-card"><div class="service-icon">✦</div><h3>Pilgrimage trips</h3><p>Travel to temples and places of spiritual importance.</p></article>
+        <article class="service-card"><div class="service-icon">✈</div><h3>Airport transfers</h3><p>Ask us about airport pickup and drop arrangements.</p></article>
+      </div>
+      <p class="section-footnote">Edit this list in index.html to match the services the agency actually provides.</p>
+    </section>
+
+    <section class="section" id="vehicles">
+      <div class="section-heading">
+        <p class="eyebrow">TRAVEL YOUR WAY</p><h2>Choose your ride</h2>
+        <p>Vehicle availability, seating and fares are confirmed directly with the agency.</p>
+      </div>
+      <div id="vehicleGrid" class="vehicle-grid" aria-live="polite">
+        <p class="muted">Loading available cars…</p>
+      </div>
+      <p class="section-footnote">Availability is confirmed directly with the agency before booking.</p>
+    </section>
+
+    <section class="cta-band">
+      <div><p class="eyebrow">READY TO PLAN YOUR TRIP?</p><h2>Let's get you there.</h2><p>Call us with your travel date, pickup point and destination.</p></div>
+      <div class="cta-actions"><a class="button button-light" data-call href="#">Call the agency</a><a class="button button-ghost" data-whatsapp href="#" target="_blank" rel="noopener">WhatsApp</a></div>
+    </section>
+
+    <section class="section reviews-section" id="reviews">
+      <div class="section-heading centered">
+        <p class="eyebrow">TRAVELLER STORIES</p><h2>Customer experiences</h2>
+        <p>Read feedback shared by customers. New reviews are checked before appearing publicly.</p>
+      </div>
+      <div id="reviewsList" class="reviews-grid" aria-live="polite"><p class="muted">Loading reviews…</p></div>
+      <div class="review-form-wrap">
+        <div><p class="eyebrow">YOUR EXPERIENCE MATTERS</p><h3>Share your travel experience</h3><p class="muted">Please share an honest review of your trip. Your review will appear after it has been approved by the agency.</p></div>
+        <form id="reviewForm" class="review-form">
+          <label for="reviewName">Your name</label><input id="reviewName" name="name" maxlength="60" required placeholder="Enter your name">
+          <label for="reviewRating">Your rating</label>
+          <select id="reviewRating" name="rating" required><option value="5">★★★★★ - Excellent</option><option value="4">★★★★ - Very good</option><option value="3">★★★ - Good</option><option value="2">★★ - Fair</option><option value="1">★ - Poor</option></select>
+          <label for="reviewText">Your experience</label><textarea id="reviewText" name="experience" rows="4" minlength="10" maxlength="1200" required placeholder="Tell us about your journey (at least 10 characters)"></textarea>
+          <button class="button" type="submit">Submit review</button><p id="reviewMessage" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="section-heading"><p class="eyebrow">GET IN TOUCH</p><h2>Plan your next journey.</h2><p>Call or WhatsApp us to discuss your trip. Booking is confirmed directly by the agency.</p></div>
+      <div class="contact-grid">
+        <div class="contact-card"><span class="contact-icon">☎</span><h3>Call us</h3><p>Speak directly with the travel agency.</p><a id="contactCallLink" data-call class="text-link" href="#">Call now</a></div>
+        <div class="contact-card"><span class="contact-icon">◉</span><h3>WhatsApp</h3><p>Send your trip details by message.</p><a data-whatsapp class="text-link" href="#" target="_blank" rel="noopener">Start a chat →</a></div>
+        <div class="contact-card"><span class="contact-icon">⌖</span><h3>Our location</h3><p id="agencyLocation">Add the agency address in config.js</p><a id="mapLink" class="text-link" href="#" target="_blank" rel="noopener">Find us on Maps →</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand brand-footer" href="#home"><span class="brand-mark">PT</span><span><strong>PADMAVATHI</strong><small>TRAVELS</small></span></a><p>© <span id="year"></span> Padmavathi Travels. All rights reserved.</p><a href="admin.html">Admin</a></footer>
+  <a class="floating-whatsapp" data-whatsapp href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">☏</a>
+</body>
+</html>

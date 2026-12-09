@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://hemanth4561.github.io/padmavathi-travels/sitemap.xml
+Sitemap: https://www.padmavathi-travels.us.ci/sitemap.xml

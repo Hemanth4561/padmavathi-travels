@@ -50,6 +50,7 @@ In Supabase, open **Authentication → URL Configuration**. Set the Site URL to 
 
 - `http://localhost:5500/**` for local testing with Python's HTTP server
 - `http://127.0.0.1:5500/**` if using that local address
+- `https://www.padmavathi-travels.us.ci/**` for the custom domain
 - `https://YOUR-GITHUB-USERNAME.github.io/YOUR-REPOSITORY/**` for GitHub Pages
 
 Use the actual local port and GitHub Pages path. A confirmation email link can expire; request a fresh one if needed.
@@ -100,7 +101,7 @@ The admin page is publicly reachable, but only Supabase users listed in `public.
 
 The public home page includes canonical, search and social-sharing metadata plus LocalBusiness structured data for Tirupati, Andhra Pradesh. `sitemap.xml` and `robots.txt` are served from the repository root; the admin page is marked `noindex`.
 
-The configured free canonical URL is `https://hemanth4561.github.io/padmavathi-travels/`. If you later connect a custom domain, update the canonical URL, structured data and `sitemap.xml` to match it. GitHub Pages hosting and Google Search Console are free; a custom domain name normally has a recurring registrar fee. Submit the sitemap URL (`https://hemanth4561.github.io/padmavathi-travels/sitemap.xml`) in Google Search Console after the site is published. Search indexing and ranking are not immediate or guaranteed.
+The canonical site URL is `https://www.padmavathi-travels.us.ci/`. The `CNAME`, canonical link, structured data, `sitemap.xml`, and `robots.txt` use this custom domain. Submit `https://www.padmavathi-travels.us.ci/sitemap.xml` in Google Search Console after the domain is live. Search indexing and ranking are not immediate or guaranteed.
 
 ## Before launch
 
